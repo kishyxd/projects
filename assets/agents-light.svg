@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img">
+  <title>KXVN agent team</title>
+  <defs>
+    <linearGradient id="ag-light-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f2fb"/>
+      <stop offset="1" stop-color="#efe8f8"/>
+    </linearGradient>
+    <linearGradient id="ag-light-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1;1.2" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2.2" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="ag-light-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#3b215f" opacity="0.04"/>
+    </pattern>
+    <filter id="ag-light-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ag-light-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="210" fill="url(#ag-light-bg)"/>
+  <rect x="0.5" y="0.5" width="1199" height="209" fill="none" stroke="#ddd3ee"/>
+  <text x="24" y="34" fill="#5c536c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.4">AGENT STACK  ·  SELF-HOSTED</text>
+  <g>
+    <rect x="24.0" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="24.0" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.00s" repeatCount="indefinite"/>
+    </rect>
+    <text x="40.0" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">CAESAR</text>
+    <text x="40.0" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">coordinator</text>
+    <text x="40.0" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">routes the work</text>
+  </g>
+  <g>
+    <rect x="218.7" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="218.7" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.18s" repeatCount="indefinite"/>
+    </rect>
+    <text x="234.7" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">ATLAS</text>
+    <text x="234.7" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">main PC</text>
+    <text x="234.7" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">desk machine</text>
+  </g>
+  <g>
+    <rect x="413.3" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="413.3" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.36s" repeatCount="indefinite"/>
+    </rect>
+    <text x="429.3" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">HERMET</text>
+    <text x="429.3" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">VPS · 24/7</text>
+    <text x="429.3" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">always reachable</text>
+  </g>
+  <g>
+    <rect x="608.0" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="608.0" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.54s" repeatCount="indefinite"/>
+    </rect>
+    <text x="624.0" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">ZEPHYR</text>
+    <text x="624.0" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">MacBook</text>
+    <text x="624.0" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">on the move</text>
+  </g>
+  <g>
+    <rect x="802.7" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="802.7" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.72s" repeatCount="indefinite"/>
+    </rect>
+    <text x="818.7" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">RONIN</text>
+    <text x="818.7" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">G6 · 24/7</text>
+    <text x="818.7" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">more power at home</text>
+  </g>
+  <g>
+    <rect x="997.3" y="58" width="178.7" height="124" rx="8" fill="#ffffff" stroke="#ddd3ee"/>
+    <rect x="997.3" y="58" width="3" height="124" fill="#6d28d9">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="0.90s" repeatCount="indefinite"/>
+    </rect>
+    <text x="1013.3" y="92" fill="#17121f" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">MIDAS</text>
+    <text x="1013.3" y="118" fill="#6d28d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">trading only</text>
+    <text x="1013.3" y="148" fill="#5c536c" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">stays in its lane</text>
+  </g>
+</svg>

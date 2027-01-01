@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img">
+  <title>KXVN — Kishy projects</title>
+  <defs>
+    <linearGradient id="bn-dark-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09080d"/>
+      <stop offset="1" stop-color="#110e18"/>
+    </linearGradient>
+    <linearGradient id="bn-dark-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ddd6fe" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ddd6fe" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ddd6fe" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1;1.2" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2.2" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="bn-dark-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.035"/>
+    </pattern>
+    <filter id="bn-dark-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="bn-dark-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#bn-dark-bg)"/>
+  <rect x="0.5" y="0.5" width="1199" height="339" fill="none" stroke="#2c243c"/>
+  <rect width="1200" height="340" fill="url(#bn-dark-scan)">
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 4" dur="1.8s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="0" width="6" height="340" fill="#7c3aed"/>
+  <text x="72" y="58" fill="#9b90b0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3.2">KISHY  ·  PROJECTS  ·  KXVN.IO</text>
+  <text x="72" y="168" fill="#f3eefc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="10">KXVN</text>
+  <text x="72" y="168" fill="url(#bn-dark-shine)" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="10">KXVN</text>
+  <rect x="72" y="188" width="168" height="2" fill="#a78bfa">
+    <animate attributeName="width" values="48;168;168;48" keyTimes="0;0.35;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="72" y="222" fill="#9b90b0" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="20">Kishy's eXtended Virtual Network</text>
+    <text x="72" y="268" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.4" opacity="1">self-hosted media, comics, and tools
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.200;0.250;0.97;1" dur="12.8s" repeatCount="indefinite"/>
+    </text>
+    <text x="72" y="268" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.4" opacity="0">agents on the VPS and the G6
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.250;0.280;0.450;0.500" dur="12.8s" repeatCount="indefinite"/>
+    </text>
+    <text x="72" y="268" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.4" opacity="0">subscriptions plus local models
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.500;0.530;0.700;0.750" dur="12.8s" repeatCount="indefinite"/>
+    </text>
+    <text x="72" y="268" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.4" opacity="0">one network under kxvn.io
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.750;0.780;0.950;0.999" dur="12.8s" repeatCount="indefinite"/>
+    </text>
+    <rect x="468" y="252" width="8" height="18" fill="#a78bfa">
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  <g transform="translate(980 78)">
+    <circle cx="70" cy="70" r="54" fill="none" stroke="#3b3150" stroke-width="1"/>
+    <circle cx="70" cy="70" r="54" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="18 220" filter="url(#bn-dark-glow)">
+      <animateTransform attributeName="transform" type="rotate" from="0 70 70" to="360 70 70" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="70" cy="70" r="6" fill="#a78bfa">
+      <animate attributeName="r" values="5;7;5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="70" y="148" text-anchor="middle" fill="#6d6380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2">ALWAYS ON</text>
+  </g>
+</svg>
