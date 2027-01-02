@@ -6,6 +6,19 @@
 
 Kishy builds and runs **KXVN**. **Hermes** is the brains for everything: a self-hosted agent on **Hermit (VPS)** and on the G6, using subscriptions where that is the right tool and local models through Ollama on the G6. The public door is **[kxvn.io](https://kxvn.io)**. Guides live at **[docs.kxvn.io](https://docs.kxvn.io)**.
 
+Kishy took the ducks he grew up with, put them in his **NEED MONEY FOR PORSCHE** hoodie, and locked the crew in a vault. The vault has a **WORK HARDER** sign. Now they run the servers and the machines. Hermes is still the brains. Kishy talks to **Eric**. Eric hands the work down.
+
+<table>
+  <tr>
+    <td align="center" width="16%"><img src="./assets/crew/eric.png" width="108" alt="Eric"><br><strong>Eric</strong><br>Coordinator</td>
+    <td align="center" width="16%"><img src="./assets/crew/scrooge.png" width="108" alt="Scrooge"><br><strong>Scrooge</strong><br>Main PC</td>
+    <td align="center" width="16%"><img src="./assets/crew/daffy.png" width="108" alt="Daffy"><br><strong>Daffy</strong><br>Hermit (VPS)</td>
+    <td align="center" width="16%"><img src="./assets/crew/howard.png" width="108" alt="Howard"><br><strong>Howard</strong><br>MacBook</td>
+    <td align="center" width="16%"><img src="./assets/crew/donald.png" width="108" alt="Donald"><br><strong>Donald</strong><br>G6</td>
+    <td align="center" width="16%"><img src="./assets/crew/launchpad.png" width="108" alt="Launchpad"><br><strong>Launchpad</strong><br>Trading only</td>
+  </tr>
+</table>
+
 [kxvn.io](https://kxvn.io) · [FTV Quick Stream](https://kxvn.io/ftvstream/) · FTV Media · Comics · KXVN Streams · KXVN Shop · [MCU dossier](https://mcu.kxvn.io) · Status · [Docs](https://docs.kxvn.io)
 
 ## Machines
@@ -16,6 +29,7 @@ Two always-on boxes carry the stack. Nginx on Hermit is the public edge. Tailsca
 
 | | |
 |---|---|
+| Worker | Daffy |
 | Hostname | `Hermit` |
 | Kernel | Linux 7.x generic |
 | CPU | Intel Xeon Gold 6152 — 16 vCPU @ 2.10 GHz, single NUMA domain |
@@ -29,6 +43,7 @@ Two always-on boxes carry the stack. Nginx on Hermit is the public edge. Tailsca
 
 | | |
 |---|---|
+| Worker | Donald |
 | Hostname | `g6-server` |
 | CPU | Intel Core i7-13620H — 10 cores / 16 threads |
 | Memory | 14 GB DDR5 |
@@ -41,17 +56,17 @@ Two always-on boxes carry the stack. Nginx on Hermit is the public edge. Tailsca
 
 | Machine | Worker | What it is for |
 |---|---|---|
-| Main PC | Atlas | Windows upload station. Ships bandwidth in and out of Hermit and runs the desktop clients. |
-| MacBook | Zephyr | Same Hermes team, away from the desk. |
+| Main PC | Scrooge | Windows upload station. Ships bandwidth in and out of Hermit and runs the desktop clients. |
+| MacBook | Howard | Same Hermes team, away from the desk. |
 
 ## Hermes
 
-Hermes is the self-hosted brain. It runs on Hermit (VPS) and the G6. Caesar coordinates. Atlas, Zephyr, Ronin, and Midas are workers under that brain, each tied to a machine or a lane.
+Hermes is the self-hosted brain. It runs on Hermit (VPS) and the G6. Eric coordinates. Scrooge, Daffy, Howard, Donald, and Launchpad are workers under that brain, each tied to a machine or a lane.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/agents-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/agents-light.svg">
-  <img alt="Hermes, the self-hosted brain, with Caesar coordinating Atlas, Zephyr, Ronin, and Midas" src="./assets/agents-dark.svg" width="100%">
+  <img alt="Hermes, the self-hosted brain, with Eric coordinating Scrooge, Daffy, Howard, Donald, and Launchpad" src="./assets/agents-dark.svg" width="100%">
 </picture>
 
 Send Hermes a comics title or a getcomics link and the G6 shelf updates. The workers stay in their lane; Hermes is the one that sees the whole board.
@@ -202,18 +217,23 @@ Immich is a private photo library, not a public gallery.
 <table>
   <tr>
     <td width="33%" valign="top"><img src="./assets/icons/hermes.png" width="32" height="32" alt=""><br><strong>Hermes</strong><br>The brains. Chat, shell, queues, and repairs.</td>
-    <td width="33%" valign="top"><img src="./assets/icons/caesar.png" width="32" height="32" alt=""><br><strong>Caesar</strong><br>Coordinator under Hermes.</td>
+    <td width="33%" valign="top"><img src="./assets/crew/eric-icon.png" width="32" height="32" alt=""><br><strong>Eric</strong><br>Coordinator. Kishy talks to him.</td>
     <td width="33%" valign="top"><img src="./assets/icons/lobehub.png" width="32" height="32" alt=""><br><strong>LobeHub</strong><br>Self-hosted chat UI, with its own gateway.</td>
   </tr>
   <tr>
     <td valign="top"><img src="./assets/icons/searxng.png" width="32" height="32" alt=""><br><strong>SearXNG</strong><br>Search backend for LobeHub.</td>
     <td valign="top"><img src="./assets/icons/ollama.png" width="32" height="32" alt=""><br><strong>Ollama</strong><br>Local models for Hermes on the G6.</td>
-    <td valign="top"><img src="./assets/icons/atlas.png" width="32" height="32" alt=""><br><strong>Atlas</strong><br>Desk worker on the main PC.</td>
+    <td valign="top"><img src="./assets/crew/scrooge-icon.png" width="32" height="32" alt=""><br><strong>Scrooge</strong><br>Desk worker on the main PC.</td>
   </tr>
   <tr>
-    <td valign="top"><img src="./assets/icons/zephyr.png" width="32" height="32" alt=""><br><strong>Zephyr</strong><br>Away worker on the MacBook.</td>
-    <td valign="top"><img src="./assets/icons/ronin.png" width="32" height="32" alt=""><br><strong>Ronin</strong><br>Home-server worker on the G6.</td>
-    <td valign="top"><img src="./assets/icons/midas.png" width="32" height="32" alt=""><br><strong>Midas</strong><br>Trading lane only. Returns a plan.</td>
+    <td valign="top"><img src="./assets/crew/daffy-icon.png" width="32" height="32" alt=""><br><strong>Daffy</strong><br>Runs Hermit, the always-on VPS.</td>
+    <td valign="top"><img src="./assets/crew/howard-icon.png" width="32" height="32" alt=""><br><strong>Howard</strong><br>Away worker on the MacBook.</td>
+    <td valign="top"><img src="./assets/crew/donald-icon.png" width="32" height="32" alt=""><br><strong>Donald</strong><br>Home-server worker on the G6.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="./assets/crew/launchpad-icon.png" width="32" height="32" alt=""><br><strong>Launchpad</strong><br>Trading lane only. Returns a plan.</td>
+    <td valign="top"></td>
+    <td valign="top"></td>
   </tr>
 </table>
 
@@ -351,7 +371,7 @@ Immich is a private photo library, not a public gallery.
   </tr>
 </table>
 
-Midas owns this lane. The desks stay high level here: research and a plan.
+Launchpad owns this lane. The desks stay high level here: research and a plan.
 
 ## How it connects
 

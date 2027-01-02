@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KXVN — Kishy</title>
-  <meta name="description" content="KXVN. Hermes is the self-hosted brain on Hermit (VPS) and the G6.">
+  <meta name="description" content="KXVN. Hermes is the self-hosted brain. The duck crew runs the machines from the vault.">
   <link rel="icon" href="./assets/brand/shop-mark.png">
   <style>
     :root {
@@ -46,6 +46,28 @@
     .svc strong { display: block; margin: 8px 0 4px; }
     .svc p { margin: 0; font-size: 0.9rem; }
     .svc a { font-size: 0.82rem; }
+    .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+    .crew figure { margin: 0; background: var(--panel); border: 1px solid var(--line); padding: 10px 8px 12px; text-align: center; }
+    .crew img { display: block; height: 148px; width: auto; max-width: 100%; margin: 0 auto 8px; object-fit: contain; }
+    .crew strong { display: block; }
+    .crew span { color: var(--muted); font-size: 0.85rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .crew img { animation: duck-idle 3.8s ease-in-out infinite; }
+      .crew figure:nth-child(2) img { animation-delay: 0.25s; }
+      .crew figure:nth-child(3) img { animation-delay: 0.5s; }
+      .crew figure:nth-child(4) img { animation-delay: 0.75s; }
+      .crew figure:nth-child(5) img { animation-delay: 1s; }
+      .crew figure:nth-child(6) img { animation-delay: 1.25s; }
+      .crew figure:hover img, .crew figure:focus-within img { animation: duck-bob 0.85s ease-in-out infinite; }
+    }
+    @keyframes duck-idle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1deg); }
+    }
+    @keyframes duck-bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
   </style>
 </head>
 <body>
@@ -56,6 +78,15 @@
       <img class="block" alt="KXVN" src="./assets/banner-dark.svg">
     </picture>
     <p>Hermes is the brains for KXVN. It runs on Hermit (VPS) and the G6, with subscriptions and local models.</p>
+    <p>Kishy took the ducks he grew up with, put them in his NEED MONEY FOR PORSCHE hoodie, and locked the crew in a vault. The vault has a WORK HARDER sign. Now they run the servers. Kishy talks to Eric. Eric hands the work down.</p>
+    <div class="crew">
+      <figure tabindex="0"><img src="./assets/crew/eric.webp" alt="Eric"><strong>Eric</strong><span>Coordinator</span></figure>
+      <figure tabindex="0"><img src="./assets/crew/scrooge.webp" alt="Scrooge"><strong>Scrooge</strong><span>Main PC</span></figure>
+      <figure tabindex="0"><img src="./assets/crew/daffy.webp" alt="Daffy"><strong>Daffy</strong><span>Hermit (VPS)</span></figure>
+      <figure tabindex="0"><img src="./assets/crew/howard.webp" alt="Howard"><strong>Howard</strong><span>MacBook</span></figure>
+      <figure tabindex="0"><img src="./assets/crew/donald.webp" alt="Donald"><strong>Donald</strong><span>G6</span></figure>
+      <figure tabindex="0"><img src="./assets/crew/launchpad.webp" alt="Launchpad"><strong>Launchpad</strong><span>Trading only</span></figure>
+    </div>
     <nav class="doors">
       <a href="https://kxvn.io">kxvn.io</a>
       <a href="https://kxvn.io/ftvstream/">FTV Quick Stream</a>
@@ -69,13 +100,13 @@
     </nav>
     <h2>Machines</h2>
     <div class="grid">
-      <div class="card"><strong>Hermit (VPS)</strong><span>Public origin. Always on.</span></div>
-      <div class="card"><strong>G6 · Ronin</strong><span>Comics, photos, retro, IPTV, Ollama, P1S.</span></div>
-      <div class="card"><strong>Main PC · Atlas</strong><span>Desk and upload station.</span></div>
-      <div class="card"><strong>MacBook · Zephyr</strong><span>Same Hermes team, away.</span></div>
+      <div class="card"><strong>Hermit (VPS) · Daffy</strong><span>Public origin. Always on.</span></div>
+      <div class="card"><strong>G6 · Donald</strong><span>Comics, photos, retro, IPTV, Ollama, P1S.</span></div>
+      <div class="card"><strong>Main PC · Scrooge</strong><span>Desk and upload station.</span></div>
+      <div class="card"><strong>MacBook · Howard</strong><span>Same Hermes team, away.</span></div>
     </div>
     <h2>Hermes</h2>
-    <p>Hermes is the brains. Caesar coordinates. Atlas, Zephyr, Ronin, and Midas work under that brain.</p>
+    <p>Hermes is the brains. Eric coordinates. Scrooge, Daffy, Howard, Donald, and Launchpad work under that brain.</p>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/agents-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/agents-light.svg">
@@ -147,14 +178,15 @@
     <h3>AI</h3>
     <div class="svc">
       <article><img src="./assets/icons/hermes.png" alt=""><strong>Hermes</strong><p>The brains. Chat, shell, queues, and repairs.</p></article>
-      <article><img src="./assets/icons/caesar.png" alt=""><strong>Caesar</strong><p>Coordinator under Hermes.</p></article>
+      <article><img src="./assets/crew/eric-icon.png" alt=""><strong>Eric</strong><p>Coordinator. Kishy talks to him.</p></article>
       <article><img src="./assets/icons/lobehub.png" alt=""><strong>LobeHub</strong><p>Self-hosted chat UI, with its own gateway.</p></article>
       <article><img src="./assets/icons/searxng.png" alt=""><strong>SearXNG</strong><p>Search backend for LobeHub.</p></article>
       <article><img src="./assets/icons/ollama.png" alt=""><strong>Ollama</strong><p>Local models for Hermes on the G6.</p></article>
-      <article><img src="./assets/icons/atlas.png" alt=""><strong>Atlas</strong><p>Desk worker on the main PC.</p></article>
-      <article><img src="./assets/icons/zephyr.png" alt=""><strong>Zephyr</strong><p>Away worker on the MacBook.</p></article>
-      <article><img src="./assets/icons/ronin.png" alt=""><strong>Ronin</strong><p>Home-server worker on the G6.</p></article>
-      <article><img src="./assets/icons/midas.png" alt=""><strong>Midas</strong><p>Trading lane only. Returns a plan.</p></article>
+      <article><img src="./assets/crew/scrooge-icon.png" alt=""><strong>Scrooge</strong><p>Desk worker on the main PC.</p></article>
+      <article><img src="./assets/crew/daffy-icon.png" alt=""><strong>Daffy</strong><p>Runs Hermit, the always-on VPS.</p></article>
+      <article><img src="./assets/crew/howard-icon.png" alt=""><strong>Howard</strong><p>Away worker on the MacBook.</p></article>
+      <article><img src="./assets/crew/donald-icon.png" alt=""><strong>Donald</strong><p>Home-server worker on the G6.</p></article>
+      <article><img src="./assets/crew/launchpad-icon.png" alt=""><strong>Launchpad</strong><p>Trading lane only. Returns a plan.</p></article>
     </div>
 
     <h3>Sites and apps</h3>
@@ -222,7 +254,7 @@
       <article><img src="./assets/icons/legend.png" alt=""><strong>Legend desk</strong><p>Mirror of the legend trading desk.</p></article>
       <article><img src="./assets/icons/solana.png" alt=""><strong>Solana desk</strong><p>Paper desk and its dashboard.</p></article>
     </div>
-    <p>Midas owns this lane. The desks stay high level here: research and a plan.</p>
+    <p>Launchpad owns this lane. The desks stay high level here: research and a plan.</p>
 
     <h2>Maps</h2>
     <p>Solid arrows are known paths. Dashed arrows are inferred.</p>
