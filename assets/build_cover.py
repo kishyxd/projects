@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BRAND = ROOT / "brand"
 ICONS = ROOT / "icons"
+CREW = ROOT / "crew"
 
 FONT = "ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
@@ -53,6 +54,22 @@ def icon(name: str) -> str:
 
 def brand(name: str) -> str:
     return uri(BRAND / name)
+
+
+def crew(name: str) -> str:
+    return uri(CREW / f"{name}-map.png")
+
+
+def duck(name: str, x: float, y: float, h: float) -> str:
+    # map cutouts are 160px tall; width follows the saved aspect
+    from PIL import Image
+
+    with Image.open(CREW / f"{name}-map.png") as im:
+        w = h * (im.width / im.height)
+    return (
+        f'  <image href="{crew(name)}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" '
+        f'preserveAspectRatio="xMidYMid meet"/>\n'
+    )
 
 
 def write(name: str, body: str) -> None:
@@ -155,7 +172,7 @@ def banner(theme: str) -> str:
     )
 
 
-def header(theme: str, key: str, kicker: str, title: str, sub: str, logo_path: Path | None, accent: str, bg: str) -> str:
+def header(theme: str, key: str, kicker: str, title: str, sub: str, logo_path: Path | None, accent: str, bg: str, duck_name: str | None = None) -> str:
     t = THEMES[theme]
     text = "#f7f2ff" if theme == "dark" or bg.startswith("#0") or bg.startswith("#1") else t["text"]
     muted = "#d7c8ef" if text.startswith("#f") else t["muted"]
@@ -165,6 +182,8 @@ def header(theme: str, key: str, kicker: str, title: str, sub: str, logo_path: P
         tx = 100
     else:
         tx = 28
+    peek = duck(duck_name, 1110, 8, 84) if duck_name else ""
+    sub_x = 1096 if duck_name else 1168
     return svg(
         1200,
         100,
@@ -173,8 +192,8 @@ def header(theme: str, key: str, kicker: str, title: str, sub: str, logo_path: P
   <rect x="0" y="0" width="8" height="100" fill="{accent}"/>
 {logo}  <text x="{tx}" y="38" fill="{muted}" font-family="{MONO}" font-size="12" letter-spacing="2">{kicker}</text>
   <text x="{tx}" y="68" fill="{text}" font-family="{FONT}" font-size="26" font-weight="700">{title}</text>
-  <text x="1168" y="62" text-anchor="end" fill="{muted}" font-family="{FONT}" font-size="14">{sub}</text>
-''',
+  <text x="{sub_x}" y="62" text-anchor="end" fill="{muted}" font-family="{FONT}" font-size="14">{sub}</text>
+{peek}''',
     )
 
 
@@ -190,12 +209,17 @@ def map_edge(theme: str) -> str:
         node(620, 56, 250, 58, "Hermit public sites", "FTV, shop, docs, status", t, icon("jellyfin"), t["accent"]),
         node(900, 56, 250, 58, "G6 public names", "comics and other G6 apps", t, icon("kavita"), "#f59e0b"),
         node(320, 190, 220, 58, "Tailscale", "Hermit, G6, PC, MacBook", t, None, t["accent2"]),
-        node(40, 320, 250, 70, "Hermit (VPS)", "public origin · Hermes host", t, None, t["accent"]),
-        node(340, 320, 250, 70, "G6", "Ollama · Hermes local models", t, icon("ollama"), "#111827"),
-        node(640, 320, 240, 70, "Main PC", "Atlas, desk worker", t, None, "#2563eb"),
-        node(920, 320, 230, 70, "MacBook", "Zephyr, away worker", t, None, "#64748b"),
+        node(40, 320, 250, 70, "Hermit (VPS)", "Daffy · public origin", t, None, t["accent"]),
+        node(340, 320, 250, 70, "G6", "Donald · Ollama models", t, icon("ollama"), "#111827"),
+        node(640, 320, 240, 70, "Main PC", "Scrooge, desk worker", t, None, "#2563eb"),
+        node(920, 320, 230, 70, "MacBook", "Howard, away worker", t, None, "#64748b"),
+        duck("daffy", 236, 326, 58),
+        duck("donald", 528, 326, 58),
+        duck("scrooge", 826, 326, 58),
+        duck("howard", 1100, 326, 58),
         node(40, 430, 520, 58, "Hermes", "brains across Hermit and the G6", t, brand("kxvn-block.png"), t["accent"]),
-        node(600, 430, 550, 58, "Caesar", "coordinator under Hermes", t, None, t["accent2"]),
+        node(600, 430, 550, 58, "Eric", "coordinator · Kishy talks to him", t, None, t["accent2"]),
+        duck("eric", 1088, 418, 72),
         arrow(240, 99, 320, 99, t, "HTTPS", prefix=p),
         arrow(540, 99, 620, 85, t, "proxy", prefix=p),
         arrow(870, 85, 900, 85, t, "Tailscale", prefix=p),
@@ -295,7 +319,8 @@ def map_g6(theme: str) -> str:
         defs(theme, p),
         f'  <rect width="1200" height="760" fill="url(#{p}-bg)"/>\n',
         f'  <rect x="24" y="48" width="1152" height="292" rx="16" fill="none" stroke="{t["soft"]}"/>\n',
-        f'  <text x="40" y="72" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="2">G6  ·  HOME SERVER  ·  RONIN  ·  OLLAMA FOR HERMES</text>\n',
+        f'  <text x="40" y="72" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="2">G6  ·  HOME SERVER  ·  DONALD  ·  OLLAMA FOR HERMES</text>\n',
+        duck("donald", 1104, 6, 70),
         node(40, 88, 260, 58, "Jellyfin retro", "local media + Wasabi mount", t, icon("jellyfin"), "#aa5cc3"),
         node(330, 88, 250, 58, "Immich", "photos, ML, library", t, icon("immich"), "#4250af"),
         node(610, 88, 250, 58, "Kavita", "comics and manga", t, icon("kavita"), "#f59e0b"),
@@ -309,10 +334,11 @@ def map_g6(theme: str) -> str:
         node(610, 248, 250, 58, "Watchtower", "image updates", t, icon("watchtower"), "#2c3e50"),
         node(890, 248, 260, 58, "Beszel agent", "metrics to the hub", t, icon("beszel"), "#111827"),
         f'  <rect x="24" y="368" width="1152" height="188" rx="16" fill="none" stroke="{t["soft"]}"/>\n',
-        f'  <text x="40" y="392" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="2">HERMIT (VPS)  ·  PUBLISHES AND HUBS OVER TAILSCALE</text>\n',
+        f'  <text x="40" y="392" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="2">HERMIT (VPS)  ·  DAFFY  ·  PUBLISHES AND HUBS OVER TAILSCALE</text>\n',
+        duck("daffy", 1096, 366, 58),
         node(40, 456, 360, 70, "Hermit nginx", "publishes G6 names over Tailscale", t, icon("nginx"), "#009639"),
         node(430, 456, 340, 70, "Home Assistant", "Hermit hub for printer and bridges", t, icon("home-assistant"), "#18bcf2"),
-        node(800, 456, 350, 70, "Beszel hub", "likely on Hermit", t, icon("beszel"), "#111827"),
+        node(800, 456, 270, 70, "Beszel hub", "likely on Hermit", t, icon("beszel"), "#111827"),
         arrow(890, 117, 860, 117, t, "shelf", prefix=p),
         f'  <path d="M220 340 L220 368" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>\n',
         f'  <path d="M600 340 L600 368" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>\n',
@@ -325,7 +351,7 @@ def map_g6(theme: str) -> str:
         f'  <text x="987" y="436" fill="{t["muted"]}" font-family="{MONO}" font-size="10">metrics</text>\n',
         f'  <text x="32" y="592" fill="{t["text"]}" font-family="{FONT}" font-size="16" font-weight="700">What stays on the G6</text>\n',
         f'  <text x="32" y="620" fill="{t["muted"]}" font-family="{FONT}" font-size="14">Comics, photos, retro play, IPTV assembly, and Ollama stay here. Hermit publishes the public names.</text>\n',
-        f'  <text x="32" y="648" fill="{t["muted"]}" font-family="{FONT}" font-size="14">Hermes uses Ollama on the G6 for local models. Ronin is the home-server worker under that brain.</text>\n',
+        f'  <text x="32" y="648" fill="{t["muted"]}" font-family="{FONT}" font-size="14">Hermes uses Ollama on the G6 for local models. Donald is the home-server worker under that brain.</text>\n',
         f'  <text x="32" y="684" fill="{t["dim"]}" font-family="{MONO}" font-size="11">Dashed Beszel hub placement is inferred. Remote-control tools and admin panels are omitted.</text>\n',
         f'  <text x="32" y="712" fill="{t["dim"]}" font-family="{MONO}" font-size="11">Immich is a private photo library, not a public gallery.</text>\n',
     ]
@@ -365,67 +391,72 @@ def agents(theme: str) -> str:
     t = THEMES[theme]
     p = f"ag-{theme}"
     workers = [
-        ("ATLAS", "Main PC", "Desk worker. Uploads and local clients."),
-        ("ZEPHYR", "MacBook", "Same team, away from the desk."),
-        ("RONIN", "G6", "Home-server worker. Ollama lives here."),
-        ("MIDAS", "Trading lane", "Paper-mode research. Stays in its lane."),
+        ("scrooge", "SCROOGE", "Main PC", "Uploads and clients."),
+        ("daffy", "DAFFY", "Hermit (VPS)", "Always-on origin."),
+        ("howard", "HOWARD", "MacBook", "Away from the desk."),
+        ("donald", "DONALD", "G6", "Ollama lives here."),
+        ("launchpad", "LAUNCHPAD", "Trading lane", "Research only."),
     ]
     cards = []
-    gap = 16
-    card_w = (1200 - 48 - gap * 3) / 4
-    for i, (name, role, note) in enumerate(workers):
+    gap = 12
+    card_w = (1200 - 48 - gap * 4) / 5
+    for i, (key, name, role, note) in enumerate(workers):
         x = 24 + i * (card_w + gap)
         cards.append(f'''  <g>
-    <rect x="{x:.1f}" y="412" width="{card_w:.1f}" height="112" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
-    <rect x="{x:.1f}" y="412" width="5" height="112" fill="{t["accent"]}">
+    <rect x="{x:.1f}" y="468" width="{card_w:.1f}" height="168" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
+    <rect x="{x:.1f}" y="468" width="5" height="168" fill="{t["accent"]}">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" begin="{0.18 * i:.2f}s" repeatCount="indefinite"/>
     </rect>
-    <text x="{x + 20:.1f}" y="446" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700" letter-spacing="1.2">{name}</text>
-    <text x="{x + 20:.1f}" y="472" fill="{t["accent"]}" font-family="{MONO}" font-size="12">{role}</text>
-    <text x="{x + 20:.1f}" y="498" fill="{t["muted"]}" font-family="{FONT}" font-size="13">{note}</text>
+{duck(key, x + card_w - 78, 476, 92)}    <text x="{x + 16:.1f}" y="590" fill="{t["text"]}" font-family="{FONT}" font-size="16" font-weight="700" letter-spacing="1.1">{name}</text>
+    <text x="{x + 16:.1f}" y="610" fill="{t["accent"]}" font-family="{MONO}" font-size="11">{role}</text>
+    <text x="{x + 16:.1f}" y="628" fill="{t["muted"]}" font-family="{FONT}" font-size="12">{note}</text>
   </g>''')
         cx = x + card_w / 2
-        cards.append(arrow(600, 360, cx, 412, t, "", prefix=p))
+        cards.append(
+            f'  <path d="M600 430 L600 448 L{cx:.1f} 448 L{cx:.1f} 468" fill="none" stroke="{t["accent"]}" stroke-width="1.4"/>\n'
+        )
     return svg(
         1200,
-        548,
+        660,
         "Hermes agent roster",
         defs(theme, p)
-        + f'''  <rect width="1200" height="548" fill="url(#{p}-bg)"/>
-  <rect x="0.5" y="0.5" width="1199" height="547" fill="none" stroke="{t["line"]}"/>
-  <rect x="0" y="0" width="8" height="548" fill="{t["accent2"]}"/>
+        + f'''  <rect width="1200" height="660" fill="url(#{p}-bg)"/>
+  <rect x="0.5" y="0.5" width="1199" height="659" fill="none" stroke="{t["line"]}"/>
+  <rect x="0" y="0" width="8" height="660" fill="{t["accent2"]}"/>
   <rect x="28" y="24" width="80" height="80" rx="12" fill="#0b0712"/>
   <image href="{brand("kxvn-block.png")}" x="32" y="28" width="72" height="72" preserveAspectRatio="xMidYMid meet"/>
   <text x="124" y="50" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="2.4">SELF-HOSTED BRAIN</text>
   <text x="124" y="88" fill="{t["text"]}" font-family="{FONT}" font-size="36" font-weight="700">HERMES</text>
   <text x="124" y="116" fill="{t["accent"]}" font-family="{FONT}" font-size="15">The brains for everything · subscriptions plus Ollama local models</text>
+  <text x="1168" y="52" text-anchor="end" fill="{t["accent"]}" font-family="{MONO}" font-size="13" letter-spacing="2">VAULT  ·  WORK HARDER</text>
   <g>
-    <rect x="28" y="148" width="560" height="88" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
-    <rect x="28" y="148" width="5" height="88" fill="{t["accent"]}"/>
-    <text x="52" y="182" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700">Hermit (VPS)</text>
-    <text x="52" y="208" fill="{t["muted"]}" font-family="{MONO}" font-size="12">Hermes host · public edge · always on</text>
-  </g>
+    <rect x="28" y="148" width="560" height="100" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
+    <rect x="28" y="148" width="5" height="100" fill="{t["accent"]}"/>
+    <text x="52" y="186" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700">Hermit (VPS)</text>
+    <text x="52" y="212" fill="{t["muted"]}" font-family="{MONO}" font-size="12">Hermes host · public edge · Daffy on the box</text>
+{duck("daffy", 500, 154, 88)}  </g>
   <g>
-    <rect x="612" y="148" width="560" height="88" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
-    <rect x="612" y="148" width="5" height="88" fill="#f59e0b"/>
-    <image href="{icon("ollama")}" x="632" y="168" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>
-    <text x="680" y="182" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700">G6</text>
-    <text x="680" y="208" fill="{t["muted"]}" font-family="{MONO}" font-size="12">Ollama local models · Ronin on the box</text>
-  </g>
-  <path d="M308 236 L308 268 L600 268 L600 292" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>
-  <path d="M892 236 L892 268 L600 268" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>
+    <rect x="612" y="148" width="560" height="100" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>
+    <rect x="612" y="148" width="5" height="100" fill="#f59e0b"/>
+    <image href="{icon("ollama")}" x="632" y="176" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>
+    <text x="680" y="186" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700">G6</text>
+    <text x="680" y="212" fill="{t["muted"]}" font-family="{MONO}" font-size="12">Ollama local models · Donald on the box</text>
+{duck("donald", 1078, 154, 88)}  </g>
+  <path d="M308 248 L308 278 L600 278 L600 302" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>
+  <path d="M892 248 L892 278 L600 278" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>
   <circle r="3.2" fill="{t["accent"]}" filter="url(#{p}-glow)">
-    <animateMotion dur="2.6s" repeatCount="indefinite" path="M308 236 L308 268 L600 268 L600 292"/>
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M308 248 L308 278 L600 278 L600 302"/>
   </circle>
   <circle r="3.2" fill="{t["accent"]}" filter="url(#{p}-glow)">
-    <animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M892 236 L892 268 L600 268 L600 292"/>
+    <animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M892 248 L892 278 L600 278 L600 302"/>
   </circle>
   <g>
-    <rect x="360" y="292" width="480" height="68" rx="12" fill="{t["panel"]}" stroke="{t["accent"]}"/>
-    <text x="600" y="322" text-anchor="middle" fill="{t["text"]}" font-family="{FONT}" font-size="18" font-weight="700" letter-spacing="1.4">CAESAR</text>
-    <text x="600" y="344" text-anchor="middle" fill="{t["muted"]}" font-family="{MONO}" font-size="12">coordinator under Hermes · routes the work</text>
+    <rect x="300" y="302" width="600" height="128" rx="12" fill="{t["panel"]}" stroke="{t["accent"]}"/>
+{duck("eric", 318, 314, 104)}    <text x="470" y="352" fill="{t["text"]}" font-family="{FONT}" font-size="22" font-weight="700" letter-spacing="1.4">ERIC</text>
+    <text x="470" y="378" fill="{t["muted"]}" font-family="{MONO}" font-size="12">coordinator under Hermes</text>
+    <text x="470" y="400" fill="{t["muted"]}" font-family="{FONT}" font-size="13">Kishy talks to Eric. Eric hands the work down.</text>
   </g>
-  <text x="28" y="400" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="1.6">WORKERS UNDER HERMES</text>
+  <text x="980" y="462" text-anchor="end" fill="{t["muted"]}" font-family="{MONO}" font-size="12" letter-spacing="1.6">WORKERS UNDER HERMES</text>
 {chr(10).join(cards)}
 ''',
     )
@@ -435,17 +466,17 @@ def main() -> None:
     headers = {
         "head-media": ("VAULT", "Media request and library", "Hermit (VPS)", ICONS / "jellyfin.png", "#aa5cc3", "#1a1024"),
         "head-ftv": ("FTV", "Playback, live TV, accounts", "Jellyfin", BRAND / "ftv.png", "#c084fc", "#140f1c"),
-        "head-g6": ("G6", "Comics, photos, retro, local models", "Ronin", ICONS / "kavita.png", "#f59e0b", "#1a1408"),
+        "head-g6": ("G6", "Comics, photos, retro, local models", "Donald", ICONS / "kavita.png", "#f59e0b", "#1a1408", "donald"),
         "head-shop": ("SHOP", "Custom 3D prints", "P1S", BRAND / "shop-mark.png", "#a855f7", "#0b0712"),
         "head-mcu": ("MCU", "Doomsday field dossier", "mcu.kxvn.io", BRAND / "mcu.svg", "#c8a951", "#070908"),
         "head-ops": ("OPS", "Status, alerts, home", "always on", ICONS / "uptime-kuma.png", "#5cdd8b", "#0b1410"),
-        "head-agents": ("HERMES", "The brains for everything", "Hermit + G6", BRAND / "kxvn-block.png", "#b58be1", "#100c18"),
         "head-library": ("SHELF", "Photos, comics, retro archives", "G6", ICONS / "immich.png", "#4250af", "#0c1020"),
         "head-tools": ("TOOLS", "Convert, fetch, host, share", "Hermit (VPS)", ICONS / "convertx.png", "#38bdf8", "#071018"),
         "head-ai": ("AI", "Hermes, LobeHub, local models", "Hermit + G6", ICONS / "ollama.png", "#b58be1", "#100c18"),
         "head-sites": ("SITES", "Public apps and static doors", "kxvn.io", BRAND / "kxvn-block.png", "#b58be1", "#100c18"),
         "head-home": ("HOME", "House, printer, bridges", "P1S", ICONS / "bambu-lab.png", "#a855f7", "#120814"),
-        "head-trade": ("TRADES", "Paper-mode desks", "Midas", ICONS / "trades.png", "#eab308", "#141006"),
+        "head-trade": ("TRADES", "Paper-mode desks", "Launchpad", ICONS / "trades.png", "#eab308", "#141006", "launchpad"),
+        "head-agents": ("HERMES", "The brains for everything", "Eric coordinates", BRAND / "kxvn-block.png", "#b58be1", "#100c18", "eric"),
     }
     for theme in ("dark", "light"):
         write(f"banner-{theme}.svg", banner(theme))
@@ -455,9 +486,11 @@ def main() -> None:
         write(f"map-playback-{theme}.svg", map_playback(theme))
         write(f"map-g6-{theme}.svg", map_g6(theme))
         write(f"map-ops-{theme}.svg", map_ops(theme))
-        for key, (kicker, title, sub, logo, accent, bg) in headers.items():
+        for key, spec in headers.items():
+            kicker, title, sub, logo, accent, bg, *rest = spec
+            duck_name = rest[0] if rest else None
             # light headers keep the project's own dark plate so logos stay true
-            write(f"{key}-{theme}.svg", header(theme, key, kicker, title, sub, logo, accent, bg))
+            write(f"{key}-{theme}.svg", header(theme, key, kicker, title, sub, logo, accent, bg, duck_name))
 
 
 if __name__ == "__main__":
