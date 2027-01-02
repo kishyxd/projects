@@ -4,94 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KXVN — Kishy</title>
-  <meta name="description" content="Kishy's eXtended Virtual Network. Self-hosted media, comics, tools, and a small agent team.">
-  <link rel="icon" href="./assets/banner-dark.svg">
+  <meta name="description" content="KXVN. Hermes is the self-hosted brain on Hermit (VPS) and the G6.">
+  <link rel="icon" href="./assets/brand/shop-mark.png">
   <style>
     :root {
       --bg: #09080d;
-      --bg2: #110e18;
       --panel: #14111c;
       --line: #2c243c;
       --text: #f3eefc;
       --muted: #9b90b0;
-      --accent: #a78bfa;
-      --accent2: #7c3aed;
+      --accent: #b58be1;
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f6f2fb;
-        --bg2: #efe8f8;
+        --bg: #f7f4fb;
         --panel: #ffffff;
-        --line: #ddd3ee;
+        --line: #ddd3ea;
         --text: #17121f;
         --muted: #5c536c;
-        --accent: #6d28d9;
-        --accent2: #5b21b6;
+        --accent: #7138a8;
       }
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--text); }
-    body {
-      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-    }
-    .scan {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 3px,
-        color-mix(in srgb, var(--text) 4%, transparent) 3px 4px
-      );
-      opacity: 0.35;
-      animation: drift 8s linear infinite;
-    }
-    @keyframes drift {
-      from { transform: translateY(0); }
-      to { transform: translateY(4px); }
-    }
+    body { font: 16px/1.55 ui-sans-serif, system-ui, sans-serif; }
     main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 80px; }
-    img.block { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-    h1, h2 { letter-spacing: -0.03em; }
-    h2 { margin: 48px 0 12px; font-size: 1.35rem; }
-    p, li { color: var(--muted); }
+    img.block { display: block; width: 100%; height: auto; }
+    h2 { margin: 40px 0 12px; }
+    p { color: var(--muted); }
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .lede { font-size: 1.15rem; max-width: 46rem; }
-    .doors { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 18px 0 8px; }
+    .doors { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 18px 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent2);
-      padding: 14px 16px;
-    }
-    .card strong { display: block; color: var(--text); margin-bottom: 4px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 16px; }
+    .card strong { display: block; margin-bottom: 4px; }
     .card span { color: var(--muted); font-size: 0.92rem; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--text); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    td { color: var(--muted); }
-    footer { margin-top: 56px; color: var(--muted); font-size: 0.92rem; }
-    .kicker {
-      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
   </style>
 </head>
 <body>
-  <div class="scan" aria-hidden="true"></div>
   <main>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
       <img class="block" alt="KXVN" src="./assets/banner-dark.svg">
     </picture>
-
-    <p class="lede">Kishy builds and runs KXVN: a self-hosted network of sites, media, comics, tools, and a small agent team. The public door is <a href="https://kxvn.io">kxvn.io</a>.</p>
+    <p>Hermes is the brains for KXVN. It runs on Hermit (VPS) and the G6, with subscriptions and local models.</p>
     <nav class="doors">
       <a href="https://kxvn.io">kxvn.io</a>
       <a href="https://ftv.kxvn.io">FTV Media</a>
@@ -102,58 +58,27 @@
       <a href="https://status.kxvn.io">Status</a>
       <a href="https://docs.kxvn.io">Docs</a>
     </nav>
-
     <h2>Machines</h2>
     <div class="grid">
-      <div class="card"><strong>VPS · Hermet</strong><span>Public origin. Xeon box, 32 GB ECC, media in object storage. Always on.</span></div>
-      <div class="card"><strong>G6 · Ronin</strong><span>Home server. Comics, Immich, and the heavier local jobs. Always on.</span></div>
-      <div class="card"><strong>Main PC · Atlas</strong><span>Windows upload station and desk work.</span></div>
-      <div class="card"><strong>MacBook · Zephyr</strong><span>Same agent team, away from the desk.</span></div>
+      <div class="card"><strong>Hermit (VPS)</strong><span>Public origin. Always on.</span></div>
+      <div class="card"><strong>G6 · Ronin</strong><span>Comics, photos, retro, IPTV, Ollama, P1S.</span></div>
+      <div class="card"><strong>Main PC · Atlas</strong><span>Desk and upload station.</span></div>
+      <div class="card"><strong>MacBook · Zephyr</strong><span>Same Hermes team, away.</span></div>
     </div>
-
-    <h2>Agent stack</h2>
-    <p>Self-hosted, Hermet-style. Caesar routes. Subscriptions where that is the right tool, local models where the work should stay on the box. Midas only trades.</p>
+    <h2>Hermes</h2>
+    <p>Hermes is the brains. Caesar coordinates. Atlas, Zephyr, Ronin, and Midas work under that brain.</p>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/agents-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/agents-light.svg">
-      <img class="block" alt="KXVN agents" src="./assets/agents-dark.svg">
+      <img class="block" alt="Hermes roster" src="./assets/agents-dark.svg">
     </picture>
-
-    <h2>Program map</h2>
+    <h2>Maps</h2>
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/map-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/map-light.svg">
-      <img class="block" alt="KXVN program map" src="./assets/map-dark.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/map-request-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/map-request-light.svg">
+      <img class="block" alt="Media request pipeline" src="./assets/map-request-dark.svg">
     </picture>
-
-    <h2>Media thread</h2>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/thread-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/thread-light.svg">
-      <img class="block" alt="VAULT media thread" src="./assets/thread-dark.svg">
-    </picture>
-
-    <h2>Public entry points</h2>
-    <table>
-      <thead><tr><th>Link</th><th>What it is</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://kxvn.io">kxvn.io</a></td><td>Front door</td></tr>
-        <tr><td><a href="https://ftv.kxvn.io">ftv.kxvn.io</a></td><td>Movies and TV</td></tr>
-        <tr><td><a href="https://comics.kxvn.io">comics.kxvn.io</a></td><td>Comics and manga</td></tr>
-        <tr><td><a href="https://media3.kxvn.io">media3.kxvn.io</a></td><td>KXVN Streams</td></tr>
-        <tr><td><a href="https://v2.kxvn.io">v2.kxvn.io</a></td><td>Earlier Streams front</td></tr>
-        <tr><td><a href="https://v3.kxvn.io">v3.kxvn.io</a></td><td>Current Streams generation</td></tr>
-        <tr><td><a href="https://shop.kxvn.io">shop.kxvn.io</a></td><td>Custom 3D prints</td></tr>
-        <tr><td><a href="https://mcu.kxvn.io">mcu.kxvn.io</a></td><td>MCU dossier</td></tr>
-        <tr><td><a href="https://status.kxvn.io">status.kxvn.io</a></td><td>Live status</td></tr>
-        <tr><td><a href="https://docs.kxvn.io">docs.kxvn.io</a></td><td>Guides</td></tr>
-      </tbody>
-    </table>
-
-    <footer>
-      The full catalog lives in the <a href="./README.md">README</a>.
-      Private source stays private. This page is the cover.
-    </footer>
+    <p>The full catalog lives in the <a href="./README.md">README</a>.</p>
   </main>
 </body>
 </html>
