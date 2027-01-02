@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KXVN — Kishy</title>
+  <meta name="description" content="KXVN. Hermes is the self-hosted brain on Hermit (VPS) and the G6.">
+  <link rel="icon" href="./assets/brand/shop-mark.png">
+  <style>
+    :root {
+      --bg: #09080d;
+      --panel: #14111c;
+      --line: #2c243c;
+      --text: #f3eefc;
+      --muted: #9b90b0;
+      --accent: #b58be1;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f4fb;
+        --panel: #ffffff;
+        --line: #ddd3ea;
+        --text: #17121f;
+        --muted: #5c536c;
+        --accent: #7138a8;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body { font: 16px/1.55 ui-sans-serif, system-ui, sans-serif; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 80px; }
+    img.block { display: block; width: 100%; height: auto; }
+    h2 { margin: 40px 0 12px; }
+    p { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    .doors { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 18px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 16px; }
+    .card strong { display: block; margin-bottom: 4px; }
+    .card span { color: var(--muted); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+      <img class="block" alt="KXVN" src="./assets/banner-dark.svg">
+    </picture>
+    <p>Hermes is the brains for KXVN. It runs on Hermit (VPS) and the G6, with subscriptions and local models.</p>
+    <nav class="doors">
+      <a href="https://kxvn.io">kxvn.io</a>
+      <a href="https://ftv.kxvn.io">FTV Media</a>
+      <a href="https://comics.kxvn.io">Comics</a>
+      <a href="https://media3.kxvn.io">Streams</a>
+      <a href="https://shop.kxvn.io">Shop</a>
+      <a href="https://mcu.kxvn.io">MCU dossier</a>
+      <a href="https://status.kxvn.io">Status</a>
+      <a href="https://docs.kxvn.io">Docs</a>
+    </nav>
+    <h2>Machines</h2>
+    <div class="grid">
+      <div class="card"><strong>Hermit (VPS)</strong><span>Public origin. Always on.</span></div>
+      <div class="card"><strong>G6 · Ronin</strong><span>Comics, photos, retro, IPTV, Ollama, P1S.</span></div>
+      <div class="card"><strong>Main PC · Atlas</strong><span>Desk and upload station.</span></div>
+      <div class="card"><strong>MacBook · Zephyr</strong><span>Same Hermes team, away.</span></div>
+    </div>
+    <h2>Hermes</h2>
+    <p>Hermes is the brains. Caesar coordinates. Atlas, Zephyr, Ronin, and Midas work under that brain.</p>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/agents-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/agents-light.svg">
+      <img class="block" alt="Hermes roster" src="./assets/agents-dark.svg">
+    </picture>
+    <h2>Maps</h2>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/map-request-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/map-request-light.svg">
+      <img class="block" alt="Media request pipeline" src="./assets/map-request-dark.svg">
+    </picture>
+    <p>The full catalog lives in the <a href="./README.md">README</a>.</p>
+  </main>
+</body>
+</html>

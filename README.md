@@ -1,14 +1,18 @@
-# 🛳 KXVN Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+  <img alt="KXVN — Kishy's eXtended Virtual Network" src="./assets/banner-dark.svg" width="100%">
+</picture>
 
-> **Two machines. One network. Twenty-plus services. One agent that runs the show.**
+Kishy builds and runs **KXVN**. **Hermes** is the brains for everything: a self-hosted agent on **Hermit (VPS)** and on the G6, using subscriptions where that is the right tool and local models through Ollama on the G6. The public door is **[kxvn.io](https://kxvn.io)**. Guides live at **[docs.kxvn.io](https://docs.kxvn.io)**.
 
-🌐 **[kxvn.io](https://kxvn.io)** — front door · 📚 **[docs.kxvn.io](https://docs.kxvn.io)** — guides · 🎬 **[ftv.kxvn.io](https://ftv.kxvn.io)** — movies & TV · 📖 **[comics.kxvn.io](https://comics.kxvn.io)** — comics & manga · 🤖 **Hermit** — the agent behind it all
+[kxvn.io](https://kxvn.io) · [FTV Media](https://ftv.kxvn.io) · [Comics](https://comics.kxvn.io) · [Streams](https://media3.kxvn.io) · [Shop](https://shop.kxvn.io) · [MCU dossier](https://mcu.kxvn.io) · [Status](https://status.kxvn.io) · [Docs](https://docs.kxvn.io)
 
-An always-on, self-hosted stack across a Linux VPS and a home laptop server, both on one Tailscale fabric behind Nginx. Hermit keeps the services connected, watches the boring stuff, and fixes what it can before it becomes a problem.
+## Machines
 
----
+Two always-on boxes carry the stack. Nginx on Hermit is the public edge. Tailscale joins Hermit, the G6, the main PC, and the MacBook.
 
-### 🖥️ The Box
+### Hermit (VPS)
 
 | | |
 |---|---|
@@ -16,189 +20,262 @@ An always-on, self-hosted stack across a Linux VPS and a home laptop server, bot
 | Kernel | Linux 7.x generic |
 | CPU | Intel Xeon Gold 6152 — 16 vCPU @ 2.10 GHz, single NUMA domain |
 | Memory | 32 GB DDR4 ECC · 11 GB swap |
-| Local disk | Boot only. Every byte of media lives in object storage. |
-| Network | Single public IP · Tailscale overlay for ops · direct egress for streaming (no Cloudflare proxy — large files + WebSockets) |
-| Tunables | Hermit restarts the rclone mount + the affected containers when the FUSE bind goes stale (it does, sometimes) |
+| Local disk | Boot only. Media lives in object storage, not on the boot volume. |
+| Network | Single public IP · Tailscale overlay for ops · direct egress for streaming |
+| Role | Public sites, FTV / VAULT, docs, status, shop, and Hermes |
+| Tunables | Hermes restarts the rclone mount and the affected containers when the FUSE bind goes stale |
 
-> *The whole stack is reads-against-warm-object-storage. Adding boxes adds SPOFs.*
-
-### 💻 The Second Box — g6 (home laptop server)
+### G6
 
 | | |
 |---|---|
 | Hostname | `g6-server` |
 | CPU | Intel Core i7-13620H — 10 cores / 16 threads |
 | Memory | 14 GB DDR5 |
-| Storage | 817 GB free — local media/comics storage (no object storage hop) |
-| OS | Ubuntu with Hyprland (headless operation via SSH) |
-| Role | Comics & manga stack + Immich photo server |
-| Tunables | Watchtower keeps containers current on a nightly 05:00 UTC cycle |
+| Storage | Local media and comics storage, plus a Wasabi mount for the retro library |
+| OS | Ubuntu with Hyprland, headless over SSH |
+| Role | Comics, photos, retro Jellyfin, IPTV assembly, Ollama, and the P1S |
+| Tunables | Watchtower keeps containers current on a nightly cycle |
 
----
+### Desk machines
 
-## ⚙️ System Acronyms
-
-> Every part of the stack carries an over-engineered enterprise acronym, because a homelab with a codename feels 10% more legitimate. 😏
-
-| System | Acronym | Stands For | What It Actually Is |
-|---|---|---|---|
-| **KXVN** | `K.X.V.N.` | **K**ishy's e**X**tended **V**irtual **N**etwork | The whole stack — every domain, container, and service hanging off one point. |
-| **HERMIT** | `H.E.R.M.I.T.` | **H**omelab **E**xecutive **R**esident — **M**ulti-platform **I**ntelligent **T**eammate | The AI agent & assistant — one core across every gateway, watching queues, running tasks, fixing what breaks. |
-| **VAULT** | `V.A.U.L.T.` | **V**ideo **A**cquisition & **U**nified **L**ibrary **T**ransport | The media stack — Sonarr, Radarr, SABnzbd, Jellyfin, Prowlarr, qBittorrent, Jellyseerr. It fetches, it stores, it serves. |
-| **SHELF** | `S.H.E.L.F.` | **S**elf-hosted **H**osting for **E**ntertainment, **L**iterature & **F**iles | The comics stack — Kavita, the signup bridge, and the download pipeline. It is literally a shelf. |
-
-*Composed by an insufferably truthful machine.* :3
-
----
-
-## 🌟 Featured
-
-| Project | Description | Stack |
+| Machine | Worker | What it is for |
 |---|---|---|
-| [**kxvn.io**](https://kxvn.io) | Click-to-enter splash page with audio, live Discord presence via Lanyard, Spotify now-playing, avatar decorations, mute controls, and Minecraft-style typography. The public front door for the whole stack. | Vanilla HTML/CSS/JS · Lanyard API · Nginx |
-| **Hermes** | AI agent framework that runs as one core across CLI, a multi-platform gateway (Discord, Telegram, WhatsApp, SMS, web dashboard), and ad-hoc shell sessions. Long-term memory via a personal knowledge graph, code awareness via a code-structure index, both connected through MCP. | Python · MCP · Ollama (local + cloud) · systemd |
+| Main PC | Atlas | Windows upload station. Ships bandwidth in and out of Hermit and runs the desktop clients. |
+| MacBook | Zephyr | Same Hermes team, away from the desk. |
 
-## 🛰️ Live Service Map (today)
+## Hermes
 
-> Every container that actually answers the door. Grouped by what they do, not where their repo lives.
+Hermes is the self-hosted brain. It runs on Hermit (VPS) and the G6. Caesar coordinates. Atlas, Zephyr, Ronin, and Midas are workers under that brain, each tied to a machine or a lane.
 
-### 🎬 Media — V.A.U.L.T.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agents-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/agents-light.svg">
+  <img alt="Hermes, the self-hosted brain, with Caesar coordinating Atlas, Zephyr, Ronin, and Midas" src="./assets/agents-dark.svg" width="100%">
+</picture>
 
-| Container | What it does | Stack |
+| Name | Home | Job |
 |---|---|---|
-| **Sonarr** | TV show brain. Tracks wanted episodes, picks best release, hands off to downloaders. Per-episode first, season packs only as fallback. | Sonarr v4 · Docker |
-| **Radarr** | Movie twin of Sonarr. Same automation, no season logic. | Radarr v6 · Docker |
-| **Prowlarr** | Single pane of glass over every indexer. One config change syncs to Sonarr + Radarr. | Prowlarr · Docker |
-| **SABnzbd** | Usenet client. Does the PAR2/RAR work and hands clean files to Sonarr/Radarr. | SABnzbd · Docker |
-| **qBittorrent** | Torrent client. Sidecar for grabs SABnzbd won't find. | qBittorrent · Docker |
-| **Jellyfin** | Synchronized companion playback server. Provides backup web access and the proper native clients for phones, TVs, computers, and media centers. | Jellyfin · Docker |
-| **Jellyseerr** | Friend-facing request UI. TMDB-backed search + approval flow + auto-webhook back to "Available". | Jellyseerr · v3.4.1 · Docker |
-| **Tdarr** | Distributed transcode farm. One server + one worker, ready when a heavy batch comes through. | Tdarr · Docker |
+| **Hermes** | Hermit (VPS) + G6 | The brains. Chat, shell, queues, comics requests, and the boring repairs. |
+| **Caesar** | coordinator | Routes work to the right worker. |
+| **Atlas** | Main PC | Desk-side worker for the Windows box. |
+| **Zephyr** | MacBook | Same team, on the laptop. |
+| **Ronin** | G6 | Home-server worker. Ollama local models live here. |
+| **Midas** | trading only | Paper-mode research. Returns a plan. Does not run the rest of the stack. |
 
-Everything media-side talks to the **Wasabi hot bucket** (jellyv2kxvn) via `rclone FUSE` mounted at `/home/ai/mnt/kxvn-b2`. Local disk only sees boot files and `~/.cache/rclone`. The whole media pipeline is **V.A.U.L.T.** — Video Acquisition & Unified Library Transport.
+Send Hermes a comics title or a getcomics link and the G6 shelf updates. The workers stay in their lane; Hermes is the one that sees the whole board.
 
-### 📚 Comics & Photos — S.H.E.L.F. (on g6)
+## System acronyms
 
-| Container | What it does |
-|---|---|
-| **Kavita** | Comics & manga server. 9 series live (Invincible Compendium ×3, Jujutsu Kaisen ×31 volumes, Wolverine Old Man Logan, Spider-Man TPBs, Batman 1940, Akira, Sonic). Serves the browser reader and the OPDS feed for iOS Panels. |
-| **Mylar3** | Comic series automation — watches wanted series, grabs new issues. Auth-protected. |
-| **Signup bridge** | Self-serve signup at `comics.kxvn.io/signup` — email in, activation link on-page, webhook ping on every signup. |
-| **Acquisition pipeline** | Agent-driven: getcomics link or a title in any chat → mirrors resolved → downloaded to `~/comics/library/` → Kavita scan → series live. Manga via MangaDex or torrent packs. |
-| **Immich** | Self-hosted photo & video backup. Mobile auto-upload, ML face/object search, shareable albums. |
-
-### 🧰 Productivity & Web
-
-| Container | Domain | What it does |
+| System | Stands for | What it actually is |
 |---|---|---|
-| **Zipline (CDN)** | `<cdn>` | Self-hosted file host with drag-and-drop upload and shareable links. Restyled, no upstream branding. |
-| **Stirling-PDF** | `<pdf>` | 50+ PDF tools — merge, split, OCR, redact, sign. Login-gated, fully rebranded. |
-| **KXVN Trades** | `<trading>` | Paper-mode LLM trading research. Multi-agent debate returns a plan, never executes. |
-| **kxvn.io landing** | `kxvn.io` | Splash page — audio gate, Lanyard Discord presence, Spotify now-playing, mute controls. |
-| **docs / graphs / master-control** | various | Internal dashboards and admin tools. Tailscale-only. |
+| **KXVN** | Kishy's eXtended Virtual Network | The whole stack — every domain, container, and service hanging off one point. |
+| **HERMES** | The self-hosted agent | Brains for the stack, running on Hermit (VPS) and the G6. |
+| **VAULT** | Video Acquisition and Unified Library Transport | Sonarr, Radarr, SABnzbd, Jellyfin, Prowlarr, qBittorrent, Seerr. Fetches, stores, serves. |
+| **SHELF** | Self-hosted Hosting for Entertainment, Literature and Files | Kavita, Mylar3, and the comics signup bridge on the G6. |
 
-### 👀 Operations & Observability
+## Featured
 
-| Container | What it does |
+| Project | What it is | Stack |
+|---|---|---|
+| [**kxvn.io**](https://kxvn.io) | Click-to-enter splash with audio, live Discord presence, Spotify now-playing, avatar decorations, mute controls, and Minecraft-style type. | HTML / CSS / JS · Lanyard · Nginx |
+| **Hermes** | Self-hosted agent across CLI, chat gateways, and shell sessions. Long-term memory, code awareness, and tool use over MCP. | Hermes · MCP · subscriptions + Ollama |
+| [**FTV Media**](https://ftv.kxvn.io) | Movies and TV. Verified library, browser playback, native clients, and requests through Seerr. | Jellyfin · Seerr · Docker |
+| [**KXVN Shop**](https://shop.kxvn.io) | Custom 3D-printed objects, designed in the browser and printed on a Bambu Lab P1S. | Made-to-order PETG / PLA · multi-color |
+| [**MCU dossier**](https://mcu.kxvn.io) | Scroll-driven field guide to the Doomsday story. | Static site · KXVN |
+
+## How it connects
+
+The maps below follow the live service map. Solid arrows are known paths. Dashed arrows are inferred.
+
+### Edge
+
+Internet hits nginx on Hermit. Public sites terminate there. G6 names are published through that same nginx over Tailscale.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/map-edge-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/map-edge-light.svg">
+  <img alt="Edge map: internet to nginx to Hermit and G6" src="./assets/map-edge-dark.svg" width="100%">
+</picture>
+
+### Media request pipeline
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/head-media-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/head-media-light.svg">
+  <img alt="VAULT media" src="./assets/head-media-dark.svg" width="100%">
+</picture>
+
+A request lands in Seerr, splits to Sonarr or Radarr, searches through Prowlarr, downloads, imports, and becomes a library title. Bazarr fills subtitles. Tdarr transcodes when a file needs it. Plex has its own request face.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/map-request-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/map-request-light.svg">
+  <img alt="Media request pipeline from Seerr to Jellyfin and Plex" src="./assets/map-request-dark.svg" width="100%">
+</picture>
+
+### Playback and FTV
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/head-ftv-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/head-ftv-light.svg">
+  <img alt="FTV playback" src="./assets/head-ftv-dark.svg" width="100%">
+</picture>
+
+FTV, play, Fladder, and the native apps all land on Jellyfin. Invites and password resets go through jfa-go. Live TV is assembled on the G6, then served through Jellyfin.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/map-playback-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/map-playback-light.svg">
+  <img alt="FTV playback, live TV, accounts, and stats" src="./assets/map-playback-dark.svg" width="100%">
+</picture>
+
+### G6
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/head-g6-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/head-g6-light.svg">
+  <img alt="G6 home server" src="./assets/head-g6-dark.svg" width="100%">
+</picture>
+
+Comics, photos, retro play, IPTV, and local models stay on the G6. Hermit only publishes the public names.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/map-g6-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/map-g6-light.svg">
+  <img alt="G6 services and Tailscale links to Hermit" src="./assets/map-g6-dark.svg" width="100%">
+</picture>
+
+### Monitoring and home
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/head-ops-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/head-ops-light.svg">
+  <img alt="Ops and monitoring" src="./assets/head-ops-dark.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/map-ops-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/map-ops-light.svg">
+  <img alt="Monitoring, notifications, and Home Assistant" src="./assets/map-ops-dark.svg" width="100%">
+</picture>
+
+## Live service map
+
+### Media — VAULT, on Hermit
+
+| Service | What it does |
 |---|---|
-| **Uptime Kuma** | 24/7 health monitor across every public service. Sends pings to Discord on incident. |
-| **Portainer** | Docker management UI. Backup plan when Hermes is asleep. |
-| **Glances** | System-wide host metrics: CPU, RAM, disk, network, container breakdown. |
-| **ntfy** | Self-hosted push notifications. The webhook target every cron'd job, watcher, and watchdog uses. |
+| **Seerr** | Friend-facing request UI. Search, approval, and a ping when a title is available. |
+| **Sonarr** | TV brain. Tracks wanted episodes and hands off to downloaders. |
+| **Radarr** | Movie twin of Sonarr. |
+| **Prowlarr** | One pane over every indexer. Syncs to Sonarr and Radarr. |
+| **SABnzbd** | Usenet client. |
+| **qBittorrent** | Torrent sidecar. |
+| **Bazarr** | Subtitles for Sonarr and Radarr. |
+| **Jellyfin** | Library playback. FTV is the public face. |
+| **Plex** | Second library face, with its own request path. |
+| **Tdarr** | Transcode farm. |
 
-### 📡 Fun & Quick Tools
+FTV Media is the user-facing library. Silo and Jellyfin share accounts, passwords, libraries, and watch history. Seerr uses Jellyfin authentication.
 
-| Container | What it does |
+### Playback extras
+
+| Service | What it does |
 |---|---|
-| **Pairdrop** | Local-only, zero-trust AirDrop substitute. Drag a file across browsers on the same LAN. |
-| **Filebrowser** | Web UI for the working directory on the box. Quick drag, download, upload. |
-| **Glance** | Personal home-dashboard. RSS, weather, GitHub, weather, one panel at a time. |
-| **Spotify Now Bridge** | Tells the splash page what you're listening to. |
-| **Rustdesk (hbbs + hbbr)** | Self-hosted remote desktop. Your own TeamViewer with no third party in the loop. |
-| **LiveKit** | Voice/video server used by Voice-channel sessions in Hermes. |
+| **jfa-go** | Invites and password reset for Jellyfin. |
+| **Fladder** | Branded Jellyfin client path. |
+| **Dispatcharr** | IPTV lists and streams on the G6, feeding Jellyfin and TV clients. |
+| **media3** | Streams site. |
+| **swipe** | Poster browsing that queues titles. |
+| **streamystats / tracearr / crosswatch** | Watch stats, session tracking, and history sync. |
 
-### 🏠 Physical Layer
+### Comics, photos, retro — G6
 
-| Device | What it does |
+| Service | What it does |
 |---|---|
-| **Home Assistant** | Smart-home hub. Lights, switches, scenes, the PC power plug, all behind one fabric. |
-| **PC (windows box)** | Upload station — runs SAB/Stirling/Rustdesk clients, ships bandwidth in and out of the box. |
+| **Kavita** | Comics and manga reader. Browser reader plus OPDS for Panels on iOS. |
+| **Mylar3** | Comic series automation. Downloads land in the comics library, then Kavita scans. |
+| **Signup bridge** | Self-serve signup at [comics.kxvn.io/signup](https://comics.kxvn.io/signup). |
+| **Immich** | Private photo and video library, with on-box machine learning. Not a public gallery. |
+| **RomM** | Retro library with metadata, browser play, and download. |
+| **Jellyfin retro** | Second Jellyfin. Local media plus the Wasabi mount. |
+| **Ollama** | Local models for Hermes on the G6. |
 
-### 🗺️ How it all threads together
+### Shop and sites
 
-```
-                          You (Discord · Telegram · SMS · Voice · Web)
-                                       │
-                                       ▼
-                            ┌─────── Hermit ────────┐
-                            │       (agent)        │
-                            │   - watches queues   │
-                            │   - fixes FUSE bind  │
-                            │   - alerts via ntfy  │
-                            └────────────┬─────────┘
-                                         │
-   ┌──────────── V.A.U.L.T. ────────────────┼──────────── Productivity ────────────┐
-   │                                     ▼                                        │
-Sonarr/Radarr ──► Prowlarr ──► SABnzbd / qBittorrent ──► /downloads/ → Sonarr/Radarr ──► import
-   │                                                                      │
-   ▼                                                                      ▼
-Jellyfin ◄──── webhook ◄──── Jellyseerr                            Tdarr (transcode)
-   │
-   ▼  streams
-You watching the show
-```
+| Service | Where | What it does |
+|---|---|---|
+| **KXVN Shop** | [shop.kxvn.io](https://shop.kxvn.io) | Custom prints from the P1S. |
+| **MCU dossier** | [mcu.kxvn.io](https://mcu.kxvn.io) | Doomsday field guide. |
+| **kxvn.io landing** | [kxvn.io](https://kxvn.io) | Splash page — audio gate, Discord presence, Spotify now-playing. |
+| **Zipline** | CDN | Self-hosted file host. |
+| **Stirling-PDF** | PDF editor | Merge, split, OCR, redact, sign. Login-gated. |
+| **KXVN Trades** | [trading.kxvn.io](https://trading.kxvn.io) | Paper-mode research. Midas owns this lane. |
 
-Hermit sits on the same wire as every one of these. A "grab Daredevil" message becomes: **Jellyseerr check → Sonarr search → queue watch → mount bounce → NFO fixup → status reap** — all without you touching the keyboard again. FTV Media is the user-facing media service; Silo and Jellyfin share accounts, passwords, libraries, and watch history.
+### Operations
 
+| Service | What it does |
+|---|---|
+| **Uptime Kuma** | Health monitor. Public face: [status.kxvn.io](https://status.kxvn.io). |
+| **Beszel** | Host metrics. The G6 agent reports to the hub. |
+| **Glances / Grafana** | Live host metrics and charts. |
+| **ntfy** | Push for jobs, watchers, and watchdogs. |
+| **Home Assistant** | Lights, switches, scenes, and the printer stack. |
+| **Bambu Lab P1S** | The printer behind the shop. Print alerts and camera events report toward Home Assistant. |
 
-## 🌐 Public entry points
+## Public entry points
 
-The showcase links below are all **safe to open** — no admin panels, no downloaders, no backends. Everything else (Sonarr/Radarr/SAB endpoints, dashboards, monitors) stays unlisted on purpose.
+These links are safe to open. Admin panels, downloaders, and tailnet-only hosts stay unlisted.
 
 | Public link | What it does |
 |---|---|
-| [kxvn.io](https://kxvn.io) | Landing page — splash, Discord presence, Spotify now-playing. Front door. |
-| [kxvn.io/quicklinks](https://kxvn.io/quicklinks/) | **FTV Quick Stream** — one-tap direct-watch pages for every movie & episode, auto-generated from TMDB. |
+| [kxvn.io](https://kxvn.io) | Landing page. |
+| [kxvn.io/quicklinks](https://kxvn.io/quicklinks/) | FTV Quick Stream. |
 | [kxvn.io/cquicklinks](https://kxvn.io/cquicklinks/) | Same listing, tap-to-copy mode. |
-| [ftv.kxvn.io](https://ftv.kxvn.io) | **FTV Media** — the main movies & TV player. |
-| [swipe.kxvn.io](https://swipe.kxvn.io) | Swipe — Tinder-style media browsing: swipe right on posters to queue them up. Login-gated, viewer-only. |
-| [comics.kxvn.io](https://comics.kxvn.io) | **Kavita** — comics & manga reader ([signup](https://comics.kxvn.io/signup) for an account). |
+| [ftv.kxvn.io](https://ftv.kxvn.io) | FTV Media. |
+| [play.kxvn.io](https://play.kxvn.io) | FTV web playback. |
+| [swipe.kxvn.io](https://swipe.kxvn.io) | Swipe. Login-gated, viewer-only. |
+| [comics.kxvn.io](https://comics.kxvn.io) | Kavita. [Signup](https://comics.kxvn.io/signup) for an account. |
 | [media.kxvn.io](https://media.kxvn.io) | Easy media streaming companion. |
-| [status.kxvn.io](https://status.kxvn.io) | Live service status page — what's up and what's not. |
-| [docs.kxvn.io](https://docs.kxvn.io) | Documentation hub, including the FTV Media guide. |
+| [media3.kxvn.io](https://media3.kxvn.io) | KXVN Streams. Optional [signup](https://media3.kxvn.io/signup). |
+| [mcu.kxvn.io](https://mcu.kxvn.io) | MCU dossier. |
+| [shop.kxvn.io](https://shop.kxvn.io) | KXVN Shop. |
+| [status.kxvn.io](https://status.kxvn.io) | Live service status. |
+| [docs.kxvn.io](https://docs.kxvn.io) | Documentation hub. |
+| [trading.kxvn.io](https://trading.kxvn.io) | Paper-mode trading research. |
 
-Admin panels, service endpoints, and implementation details are kept out of this public README. Use the documentation hub for current user guidance.
+A static cover for this repo also lives in [`index.html`](./index.html).
 
 ## Recent changes
 
-- **2026-09-30** — **KXVN Comics** launched (`comics.kxvn.io`): self-hosted Kavita comics + manga reader on the laptop with 9 series live (Invincible Compendium ×3, Jujutsu Kaisen ×31 volumes, Wolverine Old Man Logan, Spidey TPBs, Batman 1940, Akira, Sonic). Self-serve signup page at `/signup` (email → on-page activation link, no SMTP needed, Discord webhook pings on each signup), OPDS feed for iOS Panels, Mylar3 for comic automation, and an agent-driven acquisition pipeline — send Hermit a getcomics.org link or a manga title in any chat and it downloads, shelves, and scans automatically.
-- **2026-09-18** — **FTV Quick Stream** launched: one-tap direct-watch pages for movies and episodes (`kxvn.io/<movie>/`, `kxvn.io/<series>/<S>/<E>/`), auto-generated from TMDB. Public listing at `kxvn.io/quicklinks` (+ clipboard-copy variant at `kxvn.io/cquicklinks`), both rebranded "FTV Quick Stream", collapsible per-season tabs, in-app-browser warning. Admin panel (behind auth) adds: hide/show toggles with optimistic UI, TMDB search with episode picker (add movies/shows by title or TMDB/IMDb id), TMDB info links to verify titles, and permanent delete mode (trash icon → multi-select → confirm). Bot's `/kxvn-list` merged into `/kxvn` with an autocomplete `type` option.
-- **2026-08-13** — Discord bot got a `/media` and `/stat` dashboard (movies · series · episodes + size on disk + last 3 added). Auto-delete-after-30s on every command except `/media` and `/stat` so the bot doesn't litter channels.
-- **2026-08-13** — `/collections` now shows live "X/Y in library" counts in search results (was just listing total movies).
-- **2026-08-15** — FTV Media account documentation synchronized across Silo, Jellyfin, Jellyseerr, Discord, and this showcase. Jellyseerr uses Jellyfin authentication; Silo and Jellyfin password changes mirror in both directions, and watch history stays synchronized.
-- **2026-08-15** — Public-link cleanup: this README now exposes only `kxvn.io` and `docs.kxvn.io`. Service-specific links belong in the user documentation, not the public project showcase.
-- **2026-08-12** — Unified notifications: rolled-up/completion semantics over per-event spam.
-- **2026-08-12** — Sonarr/Radarr minimumAge set to 500 days (skip ancient encodes).
-- **2026-08-12** — Radarr Anime profile created (mirrors Sonarr anime structure).
-- **2026-08-12** — Jellyseerr updated to v3.4.1.
+- **2026-09-30** — KXVN Comics launched at `comics.kxvn.io`. Send Hermes a getcomics link or a title and the G6 shelf updates.
+- **2026-09-18** — FTV Quick Stream launched.
+- **2026-08-15** — FTV Media accounts synchronized across Silo, Jellyfin, Seerr, and Discord.
+- **2026-08-13** — Discord bot `/media` and `/stat` dashboard.
+- **2026-08-12** — Unified notifications. Jellyseerr updated to v3.4.1.
 
-
----
-
-## 📦 Repos
+## Repos
 
 | Repo | Visibility | Notes |
 |---|---|---|
-| `kishyxd/projects` | Public | This showcase |
-| `kishyxd/services` | Private | Glance, plausible, filebrowser, ntfy, pairdrop, etc. |
-| `kishyxd/homeserver` | Private | Infra templates + runbooks |
-| `kishyxd/pdf` | Private | PDF editor project |
-| `kishyxd/kxvn-site` | Private | The kxvn.io landing page source |
-| `kishyxd/discordbot` | Private | The KXVN Discord bot + slash commands (12 visible, 24 hidden) |
-| `kishyxd/iptv-live` | Private | IPTV playlist proxy + search |
-| `kishyxd/collectr-price` | Private | Pokémon TCG price tracker |
-| `kishyxd/mediav2` | Private | Media discovery PWA |
+| [kishyxd/projects](https://github.com/kishyxd/projects) | Public | This cover. |
+| [kishyxd/ftv-plezy](https://github.com/kishyxd/ftv-plezy) | Public | FTV client for `ftv.kxvn.io`. |
+| [kishyxd/swiftly-player](https://github.com/kishyxd/swiftly-player) | Public | Native Jellyfin client. |
+| [kishyxd/silo-apple](https://github.com/kishyxd/silo-apple) | Public | Native Apple clients for Silo. |
+| [kishyxd/silo-android](https://github.com/kishyxd/silo-android) | Public | Native Android clients for Silo. |
+| `kishyxd/services` | Private | Small services. |
+| `kishyxd/homeserver` | Private | Infra templates and runbooks. |
+| `kishyxd/pdf` | Private | PDF editor. |
+| `kishyxd/kxvn-site` | Private | The kxvn.io landing page. |
+| `kishyxd/kxvn-dashboard` | Private | Internal dashboard. |
+| `kishyxd/discordbot` | Private | KXVN Discord bot. |
+| `kishyxd/iptv-live` | Private | IPTV playlist proxy and search. |
+| `kishyxd/collectr-price` | Private | Pokémon TCG price tracker. |
+| `kishyxd/mediav2` | Private | Media discovery PWA. |
+| `kishyxd/Master-Control` | Private | Dispatcher and side agents. |
+| `kishyxd/ftv-music-player` | Private | FTV music player. |
 
-🔒 *Source code for every project is private. This repo is the public showcase.*
+Source for the private projects stays private. This repo is the public cover.
 
-See the public project hub at **[kxvn.io](https://kxvn.io)** or read the current guides at **[docs.kxvn.io](https://docs.kxvn.io)**.
+[kxvn.io](https://kxvn.io) · [docs.kxvn.io](https://docs.kxvn.io)
