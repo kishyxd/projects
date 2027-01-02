@@ -6,7 +6,7 @@
 
 Kishy builds and runs **KXVN**. **Hermes** is the brains for everything: a self-hosted agent on **Hermit (VPS)** and on the G6, using subscriptions where that is the right tool and local models through Ollama on the G6. The public door is **[kxvn.io](https://kxvn.io)**. Guides live at **[docs.kxvn.io](https://docs.kxvn.io)**.
 
-[kxvn.io](https://kxvn.io) · FTV Media · Comics · KXVN Streams · KXVN Shop · [MCU dossier](https://mcu.kxvn.io) · Status · [Docs](https://docs.kxvn.io)
+[kxvn.io](https://kxvn.io) · [FTV Quick Stream](https://kxvn.io/ftvstream/) · FTV Media · Comics · KXVN Streams · KXVN Shop · [MCU dossier](https://mcu.kxvn.io) · Status · [Docs](https://docs.kxvn.io)
 
 ## Machines
 
@@ -231,7 +231,7 @@ These links are safe to open. Admin panels, downloaders, and tailnet-only hosts 
 | Public link | What it does |
 |---|---|
 | [kxvn.io](https://kxvn.io) | Landing page. |
-| [kxvn.io/quicklinks](https://kxvn.io/quicklinks/) | FTV Quick Stream. |
+| [kxvn.io/ftvstream](https://kxvn.io/ftvstream/) | FTV Quick Stream. |
 | [swipe.kxvn.io](https://swipe.kxvn.io) | Swipe. Login-gated, viewer-only. |
 | [mcu.kxvn.io](https://mcu.kxvn.io) | MCU dossier. |
 | [docs.kxvn.io](https://docs.kxvn.io) | Documentation hub. |
